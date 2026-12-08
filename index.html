@@ -936,11 +936,11 @@ function actualizarDia(){
             "diaMensaje"
         );
 
-    if(fecha >= "2027-01-01" && fecha < "2027-01-25"){
+    if(fecha >= "2026-11-27" && fecha < "2027-01-25"){
 
         contenedor.innerHTML =
             `<div class="warning">
-                🔒 PERÍODO 2027 — El registro de asistencia inicia el lunes 25 de enero de 2027. Los datos históricos de 2026 se conservan sin cambios.
+                🔒 REGISTRO CERRADO — Las clases 2026 finalizaron el 26 de noviembre. El registro queda cerrado desde el 27 de noviembre hasta el 24 de enero. Se reabre el lunes 25 de enero de 2027. Los datos históricos se conservan.
             </div>`;
 
     }
@@ -1598,8 +1598,8 @@ async function guardarReporte(){
     calcular();
     const fecha=document.getElementById("fecha").value;
     if(!fecha){mostrarMensaje("formMensaje","⚠️ Selecciona una fecha.","warning");return;}
-    if(fecha >= "2027-01-01" && fecha < "2027-01-25"){
-        mostrarMensaje("formMensaje","🔒 El período de asistencia 2027 inicia el lunes 25 de enero. No se pueden guardar reportes del 1 al 24 de enero de 2027. Los registros de 2026 permanecen conservados.","warning");
+    if(fecha >= "2026-11-27" && fecha < "2027-01-25"){
+        mostrarMensaje("formMensaje","🔒 El registro está cerrado desde el 27 de noviembre de 2026 hasta el 24 de enero de 2027, porque las clases finalizaron el 26 de noviembre. Se reabre el lunes 25 de enero. Los registros históricos permanecen conservados.","warning");
         return;
     }
     const fechaSeleccionada=new Date(fecha+"T12:00:00");
