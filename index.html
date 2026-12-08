@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="./manifest.webmanifest">
 
-<title>Asistencia NER Nueva Alianza V2.3</title>
+<title>Asistencia NER Nueva Alianza V2.4</title>
 
 <style>
 *{
@@ -331,7 +331,7 @@ footer{
 
 <header>
     <h1>ASISTENCIA NER NUEVA ALIANZA</h1>
-    <p>Control diario de asistencia escolar — V2.2</p>
+    <p>Control diario de asistencia escolar — V2.4</p>
 </header>
 
 <div class="container">
@@ -601,7 +601,7 @@ footer{
 </div>
 
 <footer>
-    Sistema de Asistencia NER Nueva Alianza · V2.2
+    Sistema de Asistencia NER Nueva Alianza · V2.4
 </footer>
 
 <script>
@@ -936,7 +936,16 @@ function actualizarDia(){
             "diaMensaje"
         );
 
-    if(dia === 0){
+    if(fecha >= "2027-01-01" && fecha < "2027-01-25"){
+
+        contenedor.innerHTML =
+            `<div class="warning">
+                🔒 PERÍODO 2027 — El registro de asistencia inicia el lunes 25 de enero de 2027. Los datos históricos de 2026 se conservan sin cambios.
+            </div>`;
+
+    }
+
+    else if(dia === 0){
 
         contenedor.innerHTML =
             `<div class="warning">
@@ -1589,6 +1598,10 @@ async function guardarReporte(){
     calcular();
     const fecha=document.getElementById("fecha").value;
     if(!fecha){mostrarMensaje("formMensaje","⚠️ Selecciona una fecha.","warning");return;}
+    if(fecha >= "2027-01-01" && fecha < "2027-01-25"){
+        mostrarMensaje("formMensaje","🔒 El período de asistencia 2027 inicia el lunes 25 de enero. No se pueden guardar reportes del 1 al 24 de enero de 2027. Los registros de 2026 permanecen conservados.","warning");
+        return;
+    }
     const fechaSeleccionada=new Date(fecha+"T12:00:00");
     if(fechaSeleccionada.getDay()===0){
         mostrarMensaje("formMensaje","🚫 DOMINGO — NO HAY CLASES. NO SE PUEDE GUARDAR UN REPORTE.","warning");return;
