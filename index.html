@@ -288,6 +288,67 @@ footer{
 .pending-list{margin-top:8px;font-size:13px;color:#92400e}
 .offline-badge{font-size:13px;font-weight:bold;padding:5px 9px;border-radius:999px;background:#dcfce7;color:#166534}
 .offline-badge.offline{background:#ffedd5;color:#9a3412}
+
+
+/* ===== Acceso escolar futurista: estilos aislados de la pantalla de ingreso ===== */
+#loginScreen{
+  isolation:isolate;
+  background:radial-gradient(ellipse at 18% 18%,rgba(0,229,255,.20),transparent 38%),radial-gradient(ellipse at 82% 82%,rgba(0,119,255,.18),transparent 42%),linear-gradient(135deg,#030712 0%,#071426 52%,#06101f 100%) !important;
+  color:#e7fbff;
+}
+#loginScreen::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.24;
+  background-image:linear-gradient(rgba(34,211,238,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.15) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 92%);
+}
+#loginScreen::after{
+  content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(34,211,238,.22);border-radius:50%;
+  box-shadow:0 0 70px rgba(6,182,212,.12),inset 0 0 70px rgba(6,182,212,.08);
+  pointer-events:none;animation:ner-orbit 18s linear infinite;z-index:-1;
+}
+#loginScreen .login-box{
+  position:relative;z-index:1;width:min(470px,94%);padding:clamp(24px,5vw,38px);
+  border:1px solid rgba(103,232,249,.30);border-radius:24px;color:#e6faff;
+  background:linear-gradient(145deg,rgba(15,35,58,.82),rgba(5,17,32,.76));
+  -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 24px 80px rgba(0,0,0,.48),0 0 0 1px rgba(34,211,238,.07),0 0 42px rgba(6,182,212,.13);
+  animation:ner-enter .75s cubic-bezier(.2,.75,.25,1) both;
+}
+#loginScreen .logo-login{
+  display:grid;place-items:center;width:76px;height:76px;margin:0 auto 16px;
+  border:1px solid rgba(103,232,249,.48);border-radius:22px;font-size:38px;
+  background:linear-gradient(145deg,rgba(34,211,238,.18),rgba(14,116,144,.08));
+  box-shadow:0 0 28px rgba(34,211,238,.18),inset 0 0 22px rgba(34,211,238,.10);
+}
+#loginScreen .login-box h2{margin:0;color:#f0fdff;font-size:clamp(25px,5vw,30px);letter-spacing:.04em;text-shadow:0 0 24px rgba(34,211,238,.24);}
+#loginScreen .login-help{margin:9px 0 24px;color:#9bbdca;letter-spacing:.07em;text-transform:uppercase;font-size:11px;}
+#loginScreen .field label{color:#c8eaf2;font-size:13px;letter-spacing:.025em;}
+#loginScreen input,#loginScreen select{
+  min-height:48px;border:1px solid rgba(125,211,232,.24);border-radius:12px;color:#ecfeff;background:rgba(2,12,25,.58);
+  transition:border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+#loginScreen select option{color:#e6faff;background:#0b1b2e;}
+#loginScreen input::placeholder{color:#668696;}
+#loginScreen input:focus,#loginScreen select:focus{outline:none;border-color:#22d3ee;background:rgba(3,22,39,.88);box-shadow:0 0 0 3px rgba(34,211,238,.13),0 0 22px rgba(34,211,238,.12);}
+#loginScreen .access-mode{gap:10px;margin:0 0 22px;}
+#loginScreen .access-mode button{min-height:45px;border:1px solid rgba(125,211,232,.18)!important;border-radius:12px!important;color:#b6d4df!important;background:rgba(15,38,59,.72)!important;transition:all .22s ease;}
+#loginScreen .access-mode button:hover{border-color:rgba(34,211,238,.58)!important;transform:translateY(-1px);}
+#loginScreen .access-mode button.active{border-color:rgba(34,211,238,.8)!important;color:#eaffff!important;background:linear-gradient(110deg,rgba(8,145,178,.52),rgba(29,78,216,.34))!important;box-shadow:inset 0 0 18px rgba(34,211,238,.12),0 0 18px rgba(34,211,238,.12);}
+#loginScreen .admin-box{border:1px solid rgba(125,211,232,.20);border-radius:14px;background:rgba(2,12,25,.36);}
+#loginScreen .login-box button#btnAcceso{
+  min-height:50px;margin-top:22px;border:1px solid rgba(103,232,249,.62);border-radius:13px;color:#03131d;font-weight:800;letter-spacing:.025em;
+  background:linear-gradient(105deg,#67e8f9,#22d3ee 48%,#38bdf8);
+  box-shadow:0 8px 26px rgba(6,182,212,.22),inset 0 1px rgba(255,255,255,.55);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+#loginScreen .login-box button#btnAcceso:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 32px rgba(6,182,212,.34),inset 0 1px rgba(255,255,255,.7);}
+#loginScreen #loginMensaje:empty{display:none;}
+#loginScreen #loginMensaje .warning,#loginScreen #loginMensaje .info,#loginScreen #loginMensaje .success{border:1px solid rgba(125,211,232,.20);border-radius:11px;color:#dffaff;background:rgba(8,30,48,.82);}
+@keyframes ner-enter{from{opacity:0;transform:translateY(16px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes ner-orbit{to{transform:rotate(360deg);}}
+@media(max-width:520px){#loginScreen{padding:16px;}#loginScreen .login-box{padding:25px 20px;border-radius:20px;}}
+@media(prefers-reduced-motion:reduce){#loginScreen::after,#loginScreen .login-box{animation:none!important;}#loginScreen .access-mode button,#loginScreen .login-box button{transition:none!important;}}
+
 </style>
 </head>
 
